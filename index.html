@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <h2>Calculator</h2>
+            <div class="display" id="display">0</div>
+            <div class="buttons">
+                <!-- Row 1 -->
+                <button class="clear" data-action="clear">C</button>
+                <button class="operator" data-action="backspace">⌫</button>
+                <button class="operator" data-operator="/">/</button>
+                <button class="operator" data-operator="*">×</button>
+                
+                <!-- Row 2 -->
+                <button class="number" data-number="7">7</button>
+                <button class="number" data-number="8">8</button>
+                <button class="number" data-number="9">9</button>
+                <button class="operator" data-operator="-">-</button>
+                
+                <!-- Row 3 -->
+                <button class="number" data-number="4">4</button>
+                <button class="number" data-number="5">5</button>
+                <button class="number" data-number="6">6</button>
+                <button class="operator" data-operator="+">+</button>
+                
+                <!-- Row 4 -->
+                <button class="number" data-number="1">1</button>
+                <button class="number" data-number="2">2</button>
+                <button class="number" data-number="3">3</button>
+                <button class="equals" data-action="calculate">=</button>
+                
+                <!-- Row 5 -->
+                <button class="number wide" data-number="0">0</button>
+                <button class="decimal" data-action="decimal">.</button>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h2>Calculation History</h2>
+            <div class="history-controls">
+                <button class="history-btn" data-action="clear-history">Clear History</button>
+                <button class="history-btn" data-action="toggle-history">Hide History</button>
+            </div>
+            <div class="history" id="history">
+                <div class="empty-history">No calculations yet. Perform some operations to see history.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="test.js"></script>
+    <script src="maintenance.js"></script>
+</body>
+</html

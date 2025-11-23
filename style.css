@@ -1,0 +1,253 @@
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+    display: flex;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.calculator, .history-section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.calculator {
+    flex: 1;
+    min-width: 320px;
+}
+
+.history-section {
+    flex: 1;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+}
+
+/* ===== CALCULATOR DISPLAY ===== */
+.display {
+    width: 100%;
+    height: 80px;
+    border: 2px solid #bdc3c7;
+    margin-bottom: 20px;
+    padding: 15px 20px;
+    font-size: 2.5rem;
+    text-align: right;
+    background: #2c3e50;
+    color: #ecf0f1;
+    border-radius: 10px;
+    font-weight: 300;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* ===== BUTTON GRID ===== */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    padding: 18px 10px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus {
+    outline: 3px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* ===== BUTTON VARIANTS ===== */
+.number, .decimal {
+    background: #ecf0f1;
+    color: #2c3e50;
+}
+
+.number:hover, .decimal:hover {
+    background: #d5dbdb;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+.operator {
+    background: #e67e22;
+    color: white;
+}
+
+.operator:hover {
+    background: #d35400;
+}
+
+.equals {
+    background: #27ae60;
+    color: white;
+}
+
+.equals:hover {
+    background: #229954;
+}
+
+.clear, .history-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.clear:hover, .history-btn:hover {
+    background: #c0392b;
+}
+
+.history-btn {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+/* ===== HISTORY SECTION ===== */
+.history-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.history {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid #ecf0f1;
+    border-radius: 8px;
+    padding: 15px;
+    background: #f8f9fa;
+    max-height: 400px;
+}
+
+.history-item {
+    padding: 15px;
+    margin-bottom: 12px;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.history-item:hover {
+    transform: translateX(5px);
+}
+
+.history-expression {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.history-result {
+    color: #27ae60;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.history-timestamp {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    text-align: right;
+}
+
+.empty-history {
+    text-align: center;
+    color: #95a5a6;
+    font-style: italic;
+    padding: 40px 20px;
+    font-size: 1rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .history-section {
+        max-height: 300px;
+    }
+    
+    .display {
+        font-size: 2rem;
+        height: 70px;
+        padding: 12px 15px;
+    }
+    
+    button {
+        padding: 15px 8px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        gap: 20px;
+    }
+    
+    .calculator, .history-section {
+        padding: 20px;
+    }
+    
+    .display {
+        font-size: 1.8rem;
+        height: 60px;
+    }
+    
+    .buttons {
+        gap: 8px;
+    }
+    
+    button {
+        padding: 12px 6px;
+        font-size: 1rem;
+    }
+}
